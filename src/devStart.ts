@@ -18,6 +18,17 @@
 //             rounds are played for you with random choices, so the
 //             debrief has a history to work with.
 // game-over:  a whole game played for you, straight to the final report.
+// mode:       with screen=game, "explore" opens explore mode.
+// step:       with screen=game-over, which end card (1 = first debrief card).
+//
+// Embeds: the portfolio case study shows the live game inside device
+// frames, opened at one screen. Those links also work on the deployed
+// site, but only with `embed` in the address, so a normal visit always
+// starts at the beginning:
+//
+//   ?embed&screen=game&mode=explore    explore mode
+//   ?embed&screen=game&round=7         a game in progress
+//   ?embed&screen=game-over&step=1     the first debrief card
 
 import { characters } from './data/characters'
 import { MAX_PLAYERS, MIN_PLAYERS, TOTAL_ROUNDS, type CharacterId } from './data/gameRules'
@@ -36,11 +47,11 @@ export const SCREEN_NAMES = [
 ] as const
 export type ScreenName = (typeof SCREEN_NAMES)[number]
 
-type DevStart = { screen: ScreenName; playerCount: number; picks: CharacterId[]; round: number }
+type DevStart = { screen: ScreenName; playerCount: number; picks: CharacterId[]; round: number; explore: boolean; step: number }
 
 export function readDevStart(): DevStart | null {
-  if (!import.meta.env.DEV) return null
   const params = new URLSearchParams(window.location.search)
+  if (!import.meta.env.DEV && !params.has('embed')) return null
   const screen = params.get('screen') as ScreenName | null
   if (!screen || !SCREEN_NAMES.includes(screen)) return null
 
@@ -53,5 +64,7 @@ export function readDevStart(): DevStart | null {
   // Character select starts with nobody picked, unless characters are given.
   const picks = chosen.length ? chosen : screen === 'character-select' ? [] : ids.slice(0, count)
   const round = Math.min(TOTAL_ROUNDS, Math.max(2, Number(params.get('round')) || 2))
-  return { screen, playerCount: count, picks, round }
+  const explore = params.get('mode') === 'explore'
+  const step = Math.max(0, Number(params.get('step')) || 0)
+  return { screen, playerCount: count, picks, round, explore, step }
 }

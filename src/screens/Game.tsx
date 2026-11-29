@@ -1,7 +1,7 @@
 import { BEYOND_STAGE, Board, DimOverlay, EventDeck, PlayerRoster, RoundCounter, ScoreTracker, TotalRounds } from '../components/board/GameBoard'
 import { GameMenu } from '../components/board/GameMenu'
 import { PlacesGallery } from '../components/board/PlacesGallery'
-import { TokenGuide } from '../components/board/TokenGuide'
+import { TokenGuide, TokenGuidePopup } from '../components/board/TokenGuide'
 import { PlayerCards } from '../components/board/PlayerCards'
 import { CharacterCard } from '../components/CharacterCard'
 import { FeedbackForm } from '../components/FeedbackForm'
@@ -83,7 +83,7 @@ function GameDesktop({ game, setGame, onLearnMore, onRestart }: GameProps) {
           {/* Under the cards: what the tokens stand for. Along the bottom:
               the places, the map stars' photos. (The manual is in the menu,
               "how to play".) */}
-          <TokenGuide />
+          <TokenGuide onOpen={() => setPopup({ kind: 'tokens' })} />
           <PlacesGallery onOpen={(star) => setPopup({ kind: 'star', star })} />
         </>
       ) : (
@@ -167,6 +167,7 @@ function GameDesktop({ game, setGame, onLearnMore, onRestart }: GameProps) {
             {popup.kind === 'manual' && <ManualPopup />}
             {popup.kind === 'new-game' && <NewGameConfirm onRestart={onRestart} onCancel={() => setPopup(null)} />}
             {popup.kind === 'city-bank' && <CityBankInfo />}
+            {popup.kind === 'tokens' && <TokenGuidePopup />}
             {popup.kind === 'feedback' && (
               <div className="absolute top-1/2 left-1/2 -translate-1/2">
                 <div role="dialog" aria-label="Share feedback" className="w-[520px] animate-pop-in rounded-[7px] border border-black bg-cream px-[28px] pt-[24px] pb-[28px] shadow-[0px_4px_4px_0px_rgba(0,0,0,0.25)] motion-reduce:animate-none">
