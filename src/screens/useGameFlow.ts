@@ -3,6 +3,7 @@ import { measureFlights } from '../components/popups/flights'
 import type { Flight } from '../components/popups/MetricChangePopup'
 import { STAR_PHOTOS, type MapStarId } from '../data/explore'
 import type { CharacterId } from '../data/gameRules'
+import { readDevStart } from '../devStart'
 import { finishRound, isGameOver, topCard, type Allocation, type GameState } from '../game/state'
 
 // How a round moves along, shared by both layouts of the game screen: the
@@ -21,20 +22,24 @@ export type Popup =
   | { kind: 'star'; star: MapStarId }
   | { kind: 'character'; id: CharacterId }
   | { kind: 'city-bank' }
+  | { kind: 'tokens' }
   | { kind: 'manual' }
   | { kind: 'new-game' }
   | { kind: 'feedback' }
   | null
 
 export function useGameFlow(game: GameState, setGame: (game: GameState) => void) {
-  const [mode, setMode] = useState<'play' | 'explore'>('play')
+  // A testing shortcut can open explore mode or a later end card straight
+  // away (?mode=explore, ?step=1; see devStart.ts). Normally null.
+  const [devStart] = useState(readDevStart)
+  const [mode, setMode] = useState<'play' | 'explore'>(devStart?.explore ? 'explore' : 'play')
   const [phase, setPhase] = useState<Phase>('board')
   const [selected, setSelected] = useState<number | null>(null)
   const [allocation, setAllocation] = useState<Allocation>({})
   const [popup, setPopup] = useState<Popup>(null)
   const [flights, setFlights] = useState<Flight[] | null>(null)
   // Which end card is showing once the game is over (0 = final report)
-  const [endStep, setEndStep] = useState(0)
+  const [endStep, setEndStep] = useState(devStart?.step ?? 0)
 
   const card = topCard(game)
   const option = card && selected !== null ? card.options[selected] : null
