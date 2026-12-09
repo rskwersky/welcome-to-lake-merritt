@@ -1,4 +1,4 @@
-# Welcome to Lake Merritt — game rules
+# Greetings from Lake Merritt — game rules
 
 The numbers live in code: `src/data/gameRules.ts` (tokens, resets, city bank, tracker) and
 `src/data/events.ts` (the 15 event cards). This file explains them. Every number was
