@@ -1,7 +1,7 @@
 # Notes for Claude Code
 
 ## Project
-Web version of "Welcome to Lake Merritt", a roleplaying game for 1–6 players about who cares
+Web version of "Greetings from Lake Merritt", a roleplaying game for 1–6 players about who cares
 for Oakland's Lake Merritt. Built from interviews with Oakland organizers and residents.
 Portfolio piece. There is no winner: players try to improve three lake metrics while
 arguing for their character's goals.

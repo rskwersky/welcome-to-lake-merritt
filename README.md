@@ -1,4 +1,4 @@
-# Welcome to Lake Merritt
+# Greetings from Lake Merritt
 
 A roleplaying game for 1–6 players about who cares for Oakland's Lake Merritt, built from
 interviews with real Oakland organizers and residents. No one can win: stewardship
